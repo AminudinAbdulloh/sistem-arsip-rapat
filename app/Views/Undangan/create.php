@@ -7,23 +7,10 @@
 
         <form action="<?= base_url() ?>undangan/store" method="POST" class="space-y-5">
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Hari <span class="text-red-500">*</span></label>
-                <select name="hari" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#1e3a5f] outline-none">
-                    <option value="">Pilih Hari</option>
-                    <option value="Senin">Senin</option>
-                    <option value="Selasa">Selasa</option>
-                    <option value="Rabu">Rabu</option>
-                    <option value="Kamis">Kamis</option>
-                    <option value="Jumat">Jumat</option>
-                    <option value="Sabtu">Sabtu</option>
-                    <option value="Minggu">Minggu</option>
-                </select>
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Waktu <span class="text-red-500">*</span></label>
-                <input type="datetime-local" name="waktu" required
+                <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal &amp; Waktu <span class="text-red-500">*</span></label>
+                <input type="datetime-local" name="waktu" id="waktu" required
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#1e3a5f] outline-none">
+                <p class="text-xs text-gray-500 mt-1">Hari: <span id="hari-preview" class="font-medium text-gray-700">-</span> (otomatis dari tanggal)</p>
             </div>
 
             <div>
@@ -49,4 +36,5 @@
         </form>
     </div>
 </div>
+<?= $this->include('Undangan/_hari_preview') ?>
 <?= $this->endSection() ?>

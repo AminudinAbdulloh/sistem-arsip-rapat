@@ -54,7 +54,7 @@ class NotulensiRapatModel extends Model
 
     public function findAllWithRelations(?string $status = null): array
     {
-        $builder = $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.hari, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, users.nama as created_by_nama')
+        $builder = $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, users.nama as created_by_nama')
                     ->join('undangan_rapat', 'undangan_rapat.id = notulensi_rapat.undangan_id')
                     ->join('users', 'users.id = notulensi_rapat.created_by');
 
@@ -67,7 +67,7 @@ class NotulensiRapatModel extends Model
 
     public function findByIdWithRelations(int $id): ?array
     {
-        return $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.hari, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, users.nama as created_by_nama, verifier.nama as verified_by_nama')
+        return $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, users.nama as created_by_nama, verifier.nama as verified_by_nama')
                     ->join('undangan_rapat', 'undangan_rapat.id = notulensi_rapat.undangan_id')
                     ->join('users', 'users.id = notulensi_rapat.created_by')
                     ->join('users verifier', 'verifier.id = notulensi_rapat.verified_by', 'left')
@@ -126,7 +126,7 @@ class NotulensiRapatModel extends Model
      */
     public function searchVerified(array $filters = []): array
     {
-        $builder = $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.hari, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat')
+        $builder = $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat')
                     ->join('undangan_rapat', 'undangan_rapat.id = notulensi_rapat.undangan_id')
                     ->where('notulensi_rapat.status_verifikasi', 'terverifikasi');
 
@@ -156,7 +156,7 @@ class NotulensiRapatModel extends Model
 
     public function findVerifiedById(int $id): ?array
     {
-        return $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.hari, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, verifier.nama as verified_by_nama')
+        return $this->select('notulensi_rapat.*, undangan_rapat.acara as nama_undangan, undangan_rapat.waktu as waktu_undangan, undangan_rapat.tempat, verifier.nama as verified_by_nama')
                     ->join('undangan_rapat', 'undangan_rapat.id = notulensi_rapat.undangan_id')
                     ->join('users verifier', 'verifier.id = notulensi_rapat.verified_by', 'left')
                     ->where('notulensi_rapat.id', $id)

@@ -306,8 +306,7 @@ Dibuat oleh migration [`CreateArsipRapatTables`](app/Database/Migrations/2026-05
 | Kolom | Tipe | Keterangan |
 |---|---|---|
 | id | INT UNSIGNED, PK, AUTO_INCREMENT | |
-| hari | ENUM(Senin..Minggu) | |
-| waktu | DATETIME | |
+| waktu | DATETIME | Nama hari tidak disimpan; diturunkan dari tanggal ini lewat helper `hari_indonesia()` ([tanggal_helper.php](app/Helpers/tanggal_helper.php)) |
 | tempat | VARCHAR(255) | |
 | acara | TEXT | |
 | created_by | INT UNSIGNED, FK → `users.id` (CASCADE) | Pembuat undangan |

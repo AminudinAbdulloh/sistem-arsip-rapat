@@ -26,7 +26,7 @@
 
 <table class="info">
   <tr><td>Acara</td><td>:</td><td><?= esc($undangan['acara']) ?></td></tr>
-  <tr><td>Hari / Tanggal</td><td>:</td><td><?= esc($undangan['hari']) ?>, <?= date('d/m/Y', strtotime($undangan['waktu'])) ?></td></tr>
+  <tr><td>Hari / Tanggal</td><td>:</td><td><?= esc(hari_indonesia($undangan['waktu'])) ?>, <?= date('d/m/Y', strtotime($undangan['waktu'])) ?></td></tr>
   <tr><td>Waktu</td><td>:</td><td><?= date('H.i', strtotime($undangan['waktu'])) ?> WIB</td></tr>
   <tr><td>Tempat</td><td>:</td><td><?= esc($undangan['tempat']) ?></td></tr>
 </table>

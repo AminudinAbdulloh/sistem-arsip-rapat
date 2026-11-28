@@ -38,7 +38,7 @@
                     <?php foreach ($undangan as $i => $u): ?>
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 text-sm text-gray-900"><?= $i + 1 ?></td>
-                            <td class="px-6 py-4 text-sm text-gray-900"><?= esc($u['hari']) ?></td>
+                            <td class="px-6 py-4 text-sm text-gray-900"><?= esc(hari_indonesia($u['waktu'])) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= date('d/m/Y H:i', strtotime($u['waktu'])) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= esc($u['tempat']) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900 max-w-xs truncate"><?= esc($u['acara']) ?></td>

@@ -31,17 +31,15 @@ class UndanganController extends BaseController
 
     public function store(): \CodeIgniter\HTTP\RedirectResponse
     {
-        $hari = $this->request->getPost('hari') ?? '';
         $waktu = $this->request->getPost('waktu') ?? '';
         $tempat = trim($this->request->getPost('tempat') ?? '');
         $acara = trim($this->request->getPost('acara') ?? '');
 
-        if (empty($hari) || empty($waktu) || empty($tempat) || empty($acara)) {
+        if (empty($waktu) || strtotime($waktu) === false || empty($tempat) || empty($acara)) {
             return redirect()->to('/undangan/create')->with('error', 'Semua field wajib diisi.');
         }
 
         $this->model->insert([
-            'hari' => $hari,
             'waktu' => $waktu,
             'tempat' => $tempat,
             'acara' => $acara,
@@ -66,17 +64,15 @@ class UndanganController extends BaseController
 
     public function update(int $id): \CodeIgniter\HTTP\RedirectResponse
     {
-        $hari = $this->request->getPost('hari') ?? '';
         $waktu = $this->request->getPost('waktu') ?? '';
         $tempat = trim($this->request->getPost('tempat') ?? '');
         $acara = trim($this->request->getPost('acara') ?? '');
 
-        if (empty($hari) || empty($waktu) || empty($tempat) || empty($acara)) {
+        if (empty($waktu) || strtotime($waktu) === false || empty($tempat) || empty($acara)) {
             return redirect()->to('/undangan/' . $id . '/edit')->with('error', 'Semua field wajib diisi.');
         }
 
         $this->model->update($id, [
-            'hari' => $hari,
             'waktu' => $waktu,
             'tempat' => $tempat,
             'acara' => $acara,
@@ -136,7 +132,7 @@ class UndanganController extends BaseController
 
             // Isi placeholder di template
             $templateProcessor->setValue('PERIHAL', $undangan['acara']);
-            $templateProcessor->setValue('HARI_TANGGAL', $undangan['hari'] . ' / ' . $tanggalStr);
+            $templateProcessor->setValue('HARI_TANGGAL', hari_indonesia($undangan['waktu']) . ' / ' . $tanggalStr);
             $templateProcessor->setValue('WAKTU', $waktuStr);
             $templateProcessor->setValue('TEMPAT', $undangan['tempat']);
             $templateProcessor->setValue('TANGGAL_PEMBUATAN', $tanggalBuat);

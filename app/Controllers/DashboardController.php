@@ -92,9 +92,10 @@ class DashboardController extends BaseController
         $undanganRows = '';
         foreach ($undangan as $i => $u) {
             $waktu = date('d/m/Y H:i', strtotime($u['waktu']));
+            $hari = hari_indonesia($u['waktu']);
             $undanganRows .= "<tr>
                 <td>" . ($i+1) . "</td>
-                <td>{$u['hari']}</td>
+                <td>{$hari}</td>
                 <td>{$waktu}</td>
                 <td>{$u['tempat']}</td>
                 <td>{$u['acara']}</td>

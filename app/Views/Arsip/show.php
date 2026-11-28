@@ -22,7 +22,7 @@ if (!empty($arsip['dokumentasi'])) {
                 <p class="text-sm text-gray-500">Acara</p>
                 <p class="font-medium"><?= esc($arsip['nama_undangan']) ?></p>
                 <p class="text-sm text-gray-600 mt-2">
-                    <i class="far fa-calendar mr-1"></i><?= esc($arsip['hari']) ?>, <?= date('d/m/Y H:i', strtotime($arsip['waktu_undangan'])) ?>
+                    <i class="far fa-calendar mr-1"></i><?= esc(hari_indonesia($arsip['waktu_undangan'])) ?>, <?= date('d/m/Y H:i', strtotime($arsip['waktu_undangan'])) ?>
                     <span class="mx-2">|</span>
                     <i class="fas fa-map-marker-alt mr-1"></i><?= esc($arsip['tempat']) ?>
                 </p>

@@ -14,7 +14,7 @@ $inputCls = 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 foc
                 <p class="text-sm text-gray-500">Kelengkapan Rapat</p>
                 <h3 class="text-lg font-semibold text-gray-800"><?= esc($undangan['acara']) ?></h3>
                 <p class="text-sm text-gray-600 mt-1">
-                    <i class="far fa-calendar mr-1"></i><?= esc($undangan['hari']) ?>, <?= date('d/m/Y H:i', strtotime($undangan['waktu'])) ?>
+                    <i class="far fa-calendar mr-1"></i><?= esc(hari_indonesia($undangan['waktu'])) ?>, <?= date('d/m/Y H:i', strtotime($undangan['waktu'])) ?>
                     <span class="mx-2">|</span>
                     <i class="fas fa-map-marker-alt mr-1"></i><?= esc($undangan['tempat']) ?>
                 </p>

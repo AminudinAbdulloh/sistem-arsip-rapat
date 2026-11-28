@@ -12,7 +12,7 @@ class UndanganRapatModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['hari', 'waktu', 'tempat', 'acara', 'created_by'];
+    protected $allowedFields    = ['waktu', 'tempat', 'acara', 'created_by'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
