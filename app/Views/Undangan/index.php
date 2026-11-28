@@ -20,6 +20,7 @@
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">No</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Hari</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Waktu</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tempat</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acara</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dibuat Oleh</th>
@@ -29,7 +30,7 @@
             <tbody class="divide-y divide-gray-200">
                 <?php if (empty($undangan)): ?>
                     <tr>
-                        <td colspan="7" class="px-6 py-8 text-center text-gray-500">
+                        <td colspan="8" class="px-6 py-8 text-center text-gray-500">
                             <i class="fas fa-inbox text-4xl mb-2"></i>
                             <p>Belum ada undangan rapat</p>
                         </td>
@@ -40,6 +41,7 @@
                             <td class="px-6 py-4 text-sm text-gray-900"><?= $i + 1 ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= esc(hari_indonesia($u['waktu'])) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= date('d/m/Y H:i', strtotime($u['waktu'])) ?></td>
+                            <td class="px-6 py-4 text-sm"><?= view('Undangan/_status_rapat', ['waktu' => $u['waktu']]) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= esc($u['tempat']) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900 max-w-xs truncate"><?= esc($u['acara']) ?></td>
                             <td class="px-6 py-4 text-sm text-gray-900"><?= esc($u['created_by_nama']) ?></td>

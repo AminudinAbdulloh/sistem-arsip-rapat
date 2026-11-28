@@ -3,6 +3,7 @@
 <?= $this->section('content') ?>
 <?php
 $bisaUbah = has_role('admin', 'sekretaris');
+$selesai  = rapat_selesai($undangan['waktu']);
 $id       = (int) $undangan['id'];
 $inputCls = 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#1e3a5f] outline-none';
 ?>
@@ -17,6 +18,8 @@ $inputCls = 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 foc
                     <i class="far fa-calendar mr-1"></i><?= esc(hari_indonesia($undangan['waktu'])) ?>, <?= date('d/m/Y H:i', strtotime($undangan['waktu'])) ?>
                     <span class="mx-2">|</span>
                     <i class="fas fa-map-marker-alt mr-1"></i><?= esc($undangan['tempat']) ?>
+                    <span class="mx-2">|</span>
+                    <?= view('Undangan/_status_rapat', ['waktu' => $undangan['waktu']]) ?>
                 </p>
                 <?php if ($notulensi): ?>
                     <p class="text-sm mt-2">
@@ -111,14 +114,20 @@ $inputCls = 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 foc
     <div id="berita-acara" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div class="flex items-center justify-between mb-4">
             <h4 class="font-semibold text-gray-800"><i class="fas fa-file-signature mr-2 text-[#1e3a5f]"></i>Berita Acara</h4>
-            <?php if ($beritaAcara): ?>
+            <?php if ($selesai && $beritaAcara): ?>
                 <a href="<?= base_url() ?>undangan/<?= $id ?>/berita-acara/cetak" target="_blank" class="text-sm text-blue-600 hover:text-blue-800">
                     <i class="fas fa-print mr-1"></i>Cetak
                 </a>
             <?php endif; ?>
         </div>
 
-        <?php if ($bisaUbah): ?>
+        <?php if (! $selesai): ?>
+            <div class="flex items-start gap-3 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg p-4 text-sm">
+                <i class="fas fa-lock mt-0.5"></i>
+                <p>Berita acara baru dapat dibuat setelah rapat selesai, yaitu setelah
+                    <strong><?= esc(hari_indonesia($undangan['waktu'])) ?>, <?= date('d/m/Y H:i', strtotime($undangan['waktu'])) ?></strong>.</p>
+            </div>
+        <?php elseif ($bisaUbah): ?>
             <form action="<?= base_url() ?>undangan/<?= $id ?>/berita-acara/save" method="POST" class="space-y-3">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Nomor</label>

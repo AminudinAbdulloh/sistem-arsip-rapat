@@ -16,3 +16,18 @@ if (! function_exists('hari_indonesia')) {
         return $hari[(int) date('w', $ts)];
     }
 }
+
+if (! function_exists('rapat_selesai')) {
+    /**
+     * Rapat dianggap selesai begitu tanggal & jam rapat sudah lewat
+     * (zona waktu mengikuti Config\App::$appTimezone).
+     */
+    function rapat_selesai(?string $waktu): bool
+    {
+        if ($waktu === null || $waktu === '' || ($ts = strtotime($waktu)) === false) {
+            return false;
+        }
+
+        return $ts <= time();
+    }
+}

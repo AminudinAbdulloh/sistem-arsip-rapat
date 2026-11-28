@@ -9,6 +9,8 @@ use CodeIgniter\HTTP\RedirectResponse;
 
 class BeritaAcaraController extends BaseController
 {
+    private const PESAN_BELUM_SELESAI = 'Berita acara baru dapat dibuat setelah rapat selesai (waktu rapat sudah lewat).';
+
     protected BeritaAcaraModel $model;
 
     public function __construct()
@@ -18,11 +20,15 @@ class BeritaAcaraController extends BaseController
 
     public function save(int $undanganId): RedirectResponse
     {
-        if (! (new UndanganRapatModel())->find($undanganId)) {
+        $undangan = (new UndanganRapatModel())->find($undanganId);
+        if (! $undangan) {
             return redirect()->to('/undangan')->with('error', 'Undangan tidak ditemukan.');
         }
 
         $back = "/undangan/{$undanganId}/kelengkapan";
+        if (! rapat_selesai($undangan['waktu'])) {
+            return redirect()->to($back)->with('error', self::PESAN_BELUM_SELESAI);
+        }
         $data = [
             'nomor'     => trim($this->request->getPost('nomor') ?? ''),
             'uraian'    => trim($this->request->getPost('uraian') ?? ''),
@@ -44,6 +50,10 @@ class BeritaAcaraController extends BaseController
         $undangan = (new UndanganRapatModel())->findByIdWithUser($undanganId);
         if (! $undangan) {
             return redirect()->to('/undangan')->with('error', 'Undangan tidak ditemukan.');
+        }
+
+        if (! rapat_selesai($undangan['waktu'])) {
+            return redirect()->to("/undangan/{$undanganId}/kelengkapan")->with('error', self::PESAN_BELUM_SELESAI);
         }
 
         $beritaAcara = $this->model->findByUndangan($undanganId);
