@@ -62,7 +62,7 @@ if (!empty($arsip['dokumentasi'])) {
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="text-left text-xs text-gray-500 uppercase">
-                                <th class="py-1 pr-3">No</th><th class="py-1 pr-3">Nama</th><th class="py-1 pr-3">Jabatan</th><th class="py-1">Status</th>
+                                <th class="py-1 pr-3">No</th><th class="py-1 pr-3">Nama</th><th class="py-1 pr-3">Jabatan</th><th class="py-1 pr-3">Status</th><th class="py-1">Keterangan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -71,7 +71,8 @@ if (!empty($arsip['dokumentasi'])) {
                                     <td class="py-1 pr-3"><?= $i + 1 ?></td>
                                     <td class="py-1 pr-3"><?= esc($h['nama']) ?></td>
                                     <td class="py-1 pr-3"><?= esc($h['jabatan'] ?? '') ?></td>
-                                    <td class="py-1"><?= esc(\App\Models\DaftarHadirModel::STATUS_LABELS[$h['status']] ?? $h['status']) ?></td>
+                                    <td class="py-1 pr-3"><?= esc(\App\Models\DaftarHadirModel::STATUS_LABELS[$h['status']] ?? $h['status']) ?></td>
+                                    <td class="py-1"><?= !empty($h['keterangan']) ? esc($h['keterangan']) : '<span class="text-gray-400">-</span>' ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
