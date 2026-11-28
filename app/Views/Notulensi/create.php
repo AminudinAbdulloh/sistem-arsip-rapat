@@ -33,21 +33,7 @@
                 <label class="block text-sm font-medium text-gray-700 mb-2">
                     <i class="fas fa-camera mr-1"></i>Dokumentasi (Foto)
                 </label>
-
-                <label for="fotoInput"
-                    class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-6 cursor-pointer hover:border-[#1e3a5f] hover:bg-blue-50 transition-all duration-200"
-                    id="dropLabel">
-                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
-                    <p class="text-sm text-gray-500">Klik untuk pilih foto</p>
-                    <p class="text-xs text-gray-400 mt-1">JPG, PNG, GIF, WEBP &bull; Bisa pilih lebih dari 1</p>
-                </label>
-                <input type="file" id="fotoInput" name="dokumentasi[]"
-                    accept="image/*" multiple
-                    class="hidden"
-                    onchange="showPreviews(this)">
-
-                <div id="previewGrid" class="grid grid-cols-3 gap-3 mt-3"></div>
-                <p id="fotoCount" class="text-xs text-gray-500 mt-2 hidden"></p>
+                <?= $this->include('Notulensi/_foto_input') ?>
             </div>
 
             <div class="flex gap-3 pt-4">
@@ -62,42 +48,4 @@
     </div>
 </div>
 
-<style>
-    #dropLabel.has-files { border-color: #1e3a5f; background-color: #eff6ff; }
-    .preview-item { position: relative; aspect-ratio: 1; border-radius: 0.5rem; overflow: hidden; background: #f3f4f6; }
-    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
-    .preview-item .badge { position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.5); color: #fff; font-size: 10px; border-radius: 4px; padding: 1px 5px; }
-</style>
-
-<script>
-function showPreviews(input) {
-    var grid    = document.getElementById('previewGrid');
-    var countEl = document.getElementById('fotoCount');
-    var label   = document.getElementById('dropLabel');
-    var files   = input.files;
-
-    grid.innerHTML = '';
-    if (!files || files.length === 0) {
-        label.classList.remove('has-files');
-        countEl.classList.add('hidden');
-        return;
-    }
-
-    label.classList.add('has-files');
-    countEl.textContent = files.length + ' foto dipilih';
-    countEl.classList.remove('hidden');
-
-    Array.from(files).forEach(function(file, i) {
-        var reader = new FileReader();
-        reader.onload = function(e) {
-            var item = document.createElement('div');
-            item.className = 'preview-item';
-            item.innerHTML = '<img src="' + e.target.result + '" alt="' + file.name + '">' +
-                             '<span class="badge">' + (i + 1) + '/' + files.length + '</span>';
-            grid.appendChild(item);
-        };
-        reader.readAsDataURL(file);
-    });
-}
-</script>
 <?= $this->endSection() ?>

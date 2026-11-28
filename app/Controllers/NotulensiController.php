@@ -75,22 +75,8 @@ class NotulensiController extends BaseController
         }
 
         // Handle upload multiple dokumentasi
-        $dokumentasiJson = null;
-        $uploadedFiles   = [];
-        $fileList        = $this->request->getFileMultiple('dokumentasi') ?? [];
-
-        foreach ($fileList as $file) {
-            if ($file && $file->isValid() && !$file->hasMoved()) {
-                $filename = $this->uploadFoto($file);
-                if ($filename) {
-                    $uploadedFiles[] = $filename;
-                }
-            }
-        }
-
-        if (!empty($uploadedFiles)) {
-            $dokumentasiJson = json_encode($uploadedFiles);
-        }
+        [$uploadedFiles, $gagal] = $this->uploadFotos();
+        $dokumentasiJson = !empty($uploadedFiles) ? json_encode($uploadedFiles) : null;
 
         $this->model->insert([
             'undangan_id'     => $undanganId,
@@ -100,7 +86,7 @@ class NotulensiController extends BaseController
             'created_by'      => session()->get('user')['id'],
         ]);
 
-        return redirect()->to('/notulensi')->with('success', 'Notulensi rapat berhasil ditambahkan.');
+        return $this->redirectSetelahUpload('Notulensi rapat berhasil ditambahkan.', $uploadedFiles, $gagal);
     }
 
     public function edit(int $id): string|\CodeIgniter\HTTP\RedirectResponse
@@ -136,28 +122,19 @@ class NotulensiController extends BaseController
         // Decode foto yang sudah ada
         $existingFotos = $this->decodeFotos($notulensi['dokumentasi']);
 
-        // Hapus foto yang diminta dihapus oleh user
-        $deleteFotos = $this->request->getPost('hapus_foto') ?? [];
-        if (!empty($deleteFotos)) {
-            foreach ($deleteFotos as $namaFile) {
-                $path = FCPATH . 'uploads/dokumentasi/' . $namaFile;
-                if (file_exists($path)) {
-                    unlink($path);
-                }
-                $existingFotos = array_values(array_filter($existingFotos, fn($f) => $f !== $namaFile));
+        // Hapus foto yang diminta dihapus oleh user — hanya foto milik notulensi ini.
+        $deleteFotos = (array) ($this->request->getPost('hapus_foto') ?? []);
+        foreach ($deleteFotos as $namaFile) {
+            if (!is_string($namaFile) || !in_array($namaFile, $existingFotos, true)) {
+                continue;
             }
+            $this->hapusFileFoto($namaFile);
+            $existingFotos = array_values(array_filter($existingFotos, fn($f) => $f !== $namaFile));
         }
 
         // Upload foto-foto baru dan gabungkan
-        $newFiles = $this->request->getFileMultiple('dokumentasi') ?? [];
-        foreach ($newFiles as $file) {
-            if ($file && $file->isValid() && !$file->hasMoved()) {
-                $filename = $this->uploadFoto($file);
-                if ($filename) {
-                    $existingFotos[] = $filename;
-                }
-            }
-        }
+        [$uploadedFiles, $gagal] = $this->uploadFotos();
+        $existingFotos = array_merge($existingFotos, $uploadedFiles);
 
         $dokumentasiJson = !empty($existingFotos) ? json_encode(array_values($existingFotos)) : null;
 
@@ -169,7 +146,7 @@ class NotulensiController extends BaseController
             'dokumentasi'     => $dokumentasiJson,
         ], $this->model->resetVerifikasiFields()));
 
-        return redirect()->to('/notulensi')->with('success', 'Notulensi rapat berhasil diperbarui.');
+        return $this->redirectSetelahUpload('Notulensi rapat berhasil diperbarui.', $uploadedFiles, $gagal);
     }
 
     public function verifikasi(int $id): \CodeIgniter\HTTP\RedirectResponse
@@ -206,10 +183,7 @@ class NotulensiController extends BaseController
         if ($notulensi && $notulensi['dokumentasi']) {
             $fotos = $this->decodeFotos($notulensi['dokumentasi']);
             foreach ($fotos as $namaFile) {
-                $path = FCPATH . 'uploads/dokumentasi/' . $namaFile;
-                if (file_exists($path)) {
-                    unlink($path);
-                }
+                $this->hapusFileFoto($namaFile);
             }
         }
 
@@ -233,6 +207,56 @@ class NotulensiController extends BaseController
     // -------------------------------------------------------------------------
     // Helpers
     // -------------------------------------------------------------------------
+
+    /**
+     * Unggah semua foto dari input `dokumentasi[]`.
+     *
+     * @return array{0: list<string>, 1: list<string>} [nama file tersimpan, nama asli yang gagal]
+     */
+    private function uploadFotos(): array
+    {
+        $tersimpan = [];
+        $gagal     = [];
+
+        foreach ($this->request->getFileMultiple('dokumentasi') ?? [] as $file) {
+            if (!$file || $file->getError() === UPLOAD_ERR_NO_FILE || $file->hasMoved()) {
+                continue;
+            }
+
+            $filename = $file->isValid() ? $this->uploadFoto($file) : null;
+            if ($filename) {
+                $tersimpan[] = $filename;
+            } else {
+                $gagal[] = $file->getClientName();
+            }
+        }
+
+        return [$tersimpan, $gagal];
+    }
+
+    /** Redirect ke daftar notulensi, dengan peringatan bila ada foto yang gagal diunggah. */
+    private function redirectSetelahUpload(string $pesan, array $tersimpan, array $gagal): \CodeIgniter\HTTP\RedirectResponse
+    {
+        if (!empty($tersimpan)) {
+            $pesan .= ' ' . count($tersimpan) . ' foto diunggah.';
+        }
+
+        $redirect = redirect()->to('/notulensi')->with('success', $pesan);
+        if (!empty($gagal)) {
+            $redirect->with('error', count($gagal) . ' foto gagal diunggah (bukan JPG/PNG/GIF/WEBP atau melebihi batas ukuran): ' . esc(implode(', ', $gagal)));
+        }
+
+        return $redirect;
+    }
+
+    /** Hapus berkas foto dokumentasi; nama dibatasi ke folder uploads/dokumentasi. */
+    private function hapusFileFoto(string $namaFile): void
+    {
+        $path = FCPATH . 'uploads/dokumentasi/' . basename($namaFile);
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
 
     private function uploadFoto($file): ?string
     {
