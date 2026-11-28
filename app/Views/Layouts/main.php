@@ -111,5 +111,6 @@
             </div>
         </main>
     </div>
+    <?= $this->include('Layouts/_loading') ?>
 </body>
 </html>

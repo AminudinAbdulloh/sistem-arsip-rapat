@@ -36,7 +36,7 @@
             </div>
         <?php endif; ?>
 
-        <form action="<?= base_url() ?>login" method="POST" class="space-y-5">
+        <form action="<?= base_url() ?>login" method="POST" class="space-y-5" id="loginForm">
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
                 <div class="relative">
@@ -61,11 +61,28 @@
                 </div>
             </div>
 
-            <button type="submit"
-                class="w-full bg-gradient-to-r from-[#1e3a5f] to-[#2d5f8f] text-white font-semibold py-2.5 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
+            <button type="submit" id="loginButton"
+                class="w-full bg-gradient-to-r from-[#1e3a5f] to-[#2d5f8f] text-white font-semibold py-2.5 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all disabled:opacity-70 disabled:cursor-wait disabled:transform-none disabled:shadow-none">
                 <i class="fas fa-sign-in-alt mr-2"></i>Masuk
             </button>
         </form>
+        <script>
+            // Tombol Masuk di-disable setelah diklik (form valid) agar login tidak terkirim dua kali.
+            (function () {
+                var form = document.getElementById('loginForm');
+                var btn  = document.getElementById('loginButton');
+                var html = btn.innerHTML;
+                form.addEventListener('submit', function () {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-2"></i>Memproses...';
+                });
+                // Kembali lewat tombol Back: aktifkan lagi.
+                window.addEventListener('pageshow', function () {
+                    btn.disabled = false;
+                    btn.innerHTML = html;
+                });
+            })();
+        </script>
 
         <!-- <div class="mt-6 text-center">
             <p class="text-xs text-gray-400">
