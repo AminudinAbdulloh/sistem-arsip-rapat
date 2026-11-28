@@ -3,7 +3,7 @@
         'name' => 'itd-adisutjipto/arsip-rapat',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '0358ed075d64d8ab4bdf8abfafb0f4c4fd48c82d',
+        'reference' => 'c5bc438aa743559eaf7e0e9cbaf68feb6132d7e4',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'itd-adisutjipto/arsip-rapat' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '0358ed075d64d8ab4bdf8abfafb0f4c4fd48c82d',
+            'reference' => 'c5bc438aa743559eaf7e0e9cbaf68feb6132d7e4',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

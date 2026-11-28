@@ -40,7 +40,7 @@ Aplikasi web berbasis **CodeIgniter 4** untuk mengelola arsip rapat (undangan & 
 
 | Kategori | Teknologi |
 |---|---|
-| Backend | PHP 8.2+, CodeIgniter 4.7 |
+| Backend | PHP 8.3+, CodeIgniter 4.7 |
 | Database | MySQL/MariaDB — CI4 Query Builder & Migrations |
 | Generate dokumen | [PHPWord](https://github.com/PHPOffice/PHPWord) (`phpoffice/phpword`) untuk mengisi template `.docx` |
 | Frontend | HTML5 + Tailwind CSS (via CDN), Chart.js (via CDN) |
@@ -77,7 +77,7 @@ Folder standar CodeIgniter 4 lainnya (`app/Helpers`, `app/Libraries`, `app/Langu
 
 ## Persyaratan Sistem
 
-- **PHP >= 8.2** dengan ekstensi yang umumnya sudah aktif di XAMPP: `intl`, `mbstring`, `mysqli`, `json`, `curl`.
+- **PHP >= 8.3** dengan ekstensi yang umumnya sudah aktif di XAMPP: `intl`, `mbstring`, `mysqli`, `json`, `curl`.
 - **Composer 2.x**
 - **MySQL / MariaDB** (bawaan XAMPP)
 - **Apache** dengan `mod_rewrite` aktif (bawaan XAMPP) — atau cukup pakai server bawaan `php spark serve`.
